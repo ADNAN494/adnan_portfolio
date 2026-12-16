@@ -14,6 +14,7 @@ import {
   psyTry,
   psychicVision,
   resetHypnosis,
+  resetHypnosisBlog,
   miVidente,
   mukafi,
   opy,
@@ -43,24 +44,35 @@ export const navLinks = [
   },
 ];
 
-// Rendered by SocialRail (fixed left edge, md and up) and by SocialIcons (the
-// inline row in About, phones only). `id` picks the glyph in SocialIcons.jsx.
-// LinkedIn first: it's the one a hiring manager is looking for.
+// Every direct way to reach me, in one place. The About contact card, the
+// navbar's "Hire me", the social rail and the contact form's mailto fallback
+// all read from here, so a changed number can't leave a stale copy behind on
+// another part of the page (the old WhatsApp number had been pasted into three).
+export const contact = {
+  email: "yousafadnan998@gmail.com",
+  whatsapp: {
+    display: "+92 303 5931318",
+    href: "https://wa.me/923035931318",
+  },
+  linkedin: {
+    href: "https://www.linkedin.com/in/adnan-yousaf-ab1585255",
+  },
+};
+
+// Rendered by SocialRail (fixed left edge, md and up). `id` picks the glyph in
+// SocialIcons.jsx. LinkedIn first: it's the one a hiring manager is looking
+// for. On phones, where there is no rail, the About contact card
+// (ContactCard.jsx) carries the same two.
 export const socials = [
   {
     id: "linkedin",
     name: "LinkedIn",
-    href: "https://www.linkedin.com/in/adnan-yousaf-ab1585255?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app",
+    href: contact.linkedin.href,
   },
   {
     id: "whatsapp",
     name: "WhatsApp",
-    href: "https://api.whatsapp.com/send?phone=923408752827",
-  },
-  {
-    id: "facebook",
-    name: "Facebook",
-    href: "https://www.facebook.com/profile.php?id=100015302744231&mibextid=ZbWKwL",
+    href: contact.whatsapp.href,
   },
 ];
 
@@ -73,7 +85,7 @@ const stats = [
     label: "Years experience",
   },
   {
-    value: "15",
+    value: "16",
     label: "Projects shipped",
   },
   {
@@ -227,54 +239,45 @@ const paymentsSkill = {
   ],
 };
 
+// The chip rows under the skill cards in Tech.jsx, one row per group, each
+// with its caption. `highlight` turns a chip pine. Anything promoted to a
+// card above must come OUT of here, or it renders twice in the section.
 const extraTech = [
   {
-    name: "Stripe",
-    highlight: true,
+    label: "Also working with",
+    items: [
+      { name: "Stripe", highlight: true },
+      { name: "Apple Pay", highlight: true },
+      { name: "PayPal", highlight: true },
+      { name: "AI Chatbots", highlight: true },
+      { name: "OpenAI API", highlight: true },
+      { name: "Claude API", highlight: true },
+      { name: "Bootstrap", highlight: false },
+      { name: "MySQL", highlight: false },
+      { name: "MSSQL", highlight: false },
+      { name: "Git & GitHub", highlight: false },
+      { name: "Figma", highlight: false },
+    ],
   },
   {
-    name: "Apple Pay",
-    highlight: true,
+    label: "Cloud & hosting",
+    items: [
+      { name: "Vercel", highlight: false },
+      { name: "Netlify", highlight: false },
+      { name: "AWS EC2", highlight: false },
+      { name: "AWS S3", highlight: false },
+      { name: "Docker", highlight: false },
+      { name: "Supabase", highlight: false },
+      { name: "Firebase", highlight: false },
+    ],
   },
   {
-    name: "PayPal",
-    highlight: true,
-  },
-  {
-    name: "AI Chatbots",
-    highlight: true,
-  },
-  {
-    name: "OpenAI API",
-    highlight: true,
-  },
-  {
-    name: "Claude API",
-    highlight: true,
-  },
-  {
-    name: "Bootstrap",
-    highlight: false,
-  },
-  {
-    name: "MySQL",
-    highlight: false,
-  },
-  {
-    name: "MSSQL",
-    highlight: false,
-  },
-  {
-    name: "Firebase",
-    highlight: false,
-  },
-  {
-    name: "Git & GitHub",
-    highlight: false,
-  },
-  {
-    name: "Figma",
-    highlight: false,
+    label: "Testing",
+    items: [
+      { name: "Jest", highlight: false },
+      { name: "React Testing Library", highlight: false },
+      { name: "Playwright", highlight: false },
+    ],
   },
 ];
 
@@ -445,6 +448,40 @@ const projects = [
     ],
     image: mukafi,
     source_code_link: "https://mukafi.com/en",
+  },
+  {
+    name: "Reset Hypnosis Blog CMS",
+    description:
+      "A custom content management system behind the Reset Hypnosis blog. Editors write, schedule, publish and archive posts, organise them by category and tag, import existing documents and keep images in a shared media library, while administrators manage who has access. The React and TypeScript front end runs on Vercel, with a Node/Express API and MySQL database on AWS.",
+
+    tags: [
+      {
+        name: "react",
+        color: "blue-text-gradient",
+      },
+      {
+        name: "typescript",
+        color: "pink-text-gradient",
+      },
+      {
+        name: "express",
+        color: "green-text-gradient",
+      },
+      {
+        name: "mysql",
+        color: "blue-text-gradient",
+      },
+      {
+        name: "aws ec2",
+        color: "pink-text-gradient",
+      },
+      {
+        name: "vercel",
+        color: "green-text-gradient",
+      },
+    ],
+    image: resetHypnosisBlog,
+    source_code_link: "https://blog.seekingreset.com/",
   },
   {
     name: "Psychic Txt",

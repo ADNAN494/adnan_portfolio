@@ -8,6 +8,54 @@ fix · **P3** polish.
 
 ---
 
+## Done 2026-12-16
+
+### [x] "Let's talk" contact card in About (P2)
+
+From 1280px the left column of About ran ~200px shorter than the right one,
+leaving a blank patch under the prose. It now holds a contact card
+(`ContactCard.jsx`):
+
+- **Email** is the primary action: an ember button with the address on it
+  (mailto). From 640px a copy button sits beside it, because mailto does nothing
+  on a desktop without a mail app. It says "Copied!" and announces it to screen
+  readers.
+- **WhatsApp** (with the number) and **LinkedIn** are glowing tiles in the social
+  rail's style.
+- **Facebook removed** from the site: off the left rail, out of the card, and
+  its glyph deleted. The rail is LinkedIn and WhatsApp only.
+- **Placement** is CSS grid, not duplicated markup. From 1280px it sits under the
+  left column. From 1024 to 1279px the columns come out level, so it spans both,
+  heading left and buttons right. Below 1024px it closes the section.
+- **One source for contact details:** `contact` in constants. The navbar's
+  "Hire me" and the rail had the old WhatsApp number (923408752827) pasted in;
+  all now use +92 303 5931318. The LinkedIn link lost its tracking query string.
+- **Removed:** the phone-only "Find me on" row in About, which the card replaces.
+- **Verified** in Chrome at 320/390/768/1024/1180/1280/1440, both themes: no
+  horizontal overflow, no cut-off text, and copy puts the address on the
+  clipboard. Tests: 4 new in `ContactCard.test.jsx`.
+
+### [x] Cloud and testing tools in Skills
+
+The single "Also working with" chip row is now three captioned rows:
+**Also working with** (as before), **Cloud & hosting** (Vercel, Netlify, AWS
+EC2, AWS S3, Docker, Supabase, plus Firebase moved in from the first row) and
+**Testing** (Jest, React Testing Library, Playwright). `extraTech` became an
+array of `{ label, items }` groups. Not tested here: Adnan is checking it.
+
+### [x] New project: Reset Hypnosis Blog CMS
+
+Second in the grid (React, Vite, TypeScript; Express + MySQL on EC2; front end
+on Vercel). `Projects shipped` is now 16.
+
+### [ ] Theme tests fail on Node 26 (P2)
+
+The 6 tests in `ThemeToggle.test.jsx` fail with `localStorage` undefined, with or
+without the changes above. Node 26 ships its own global `localStorage`, which
+hides jsdom's. Pin Node ≤ 24 for tests, or stub `localStorage` in the test setup.
+
+---
+
 ## Done 2026-09-26
 
 ### [x] Experience section redesigned as a role switcher (P2)

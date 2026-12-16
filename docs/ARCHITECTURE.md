@@ -293,8 +293,8 @@ src/
 ├── index.css                base colours, focus ring, .dot-grid hero ground, scrollbar,
 │                            glow utilities, .canvas-loader
 ├── styles.js                shared type scale (hero, section heads, eyebrow, bodyText)
-├── constants/index.js       ALL content: navLinks, stats, mernSkills, aiSkill,
-│                            paymentsSkill, extraTech, experiences, testimonials, projects
+├── constants/index.js       ALL content: navLinks, contact, socials, stats, mernSkills,
+│                            aiSkill, paymentsSkill, extraTech, experiences, clients, projects
 ├── assets/index.js          image barrel (screenshots + company logos)
 ├── hoc/SectionWrapper.jsx   section shell: anchor + stagger + padding
 ├── utils/motion.js          fadeIn / slideIn / textVariant / staggerContainer
@@ -306,13 +306,14 @@ src/
     ├── ThemeToggle.jsx      floating light/dark switch, circle-reveal transition
     ├── SocialRail.jsx       fixed left-edge social links (md+), staged entrance
     ├── Hero.jsx             typewriter pill, letter-stagger name, dark code-window card
-    ├── About.jsx            intro + stat cards + SocialIcons
+    ├── About.jsx            intro + stat cards + ContactCard (grid placement: see the comment there)
+    ├── ContactCard.jsx      "Let's talk" card: email (with copy), WhatsApp, LinkedIn
     ├── Experience.jsx       role switcher (tabs + one panel) from `experiences`
     ├── Tech.jsx             MERN cards + AI + payments + extraTech chips
     ├── Works.jsx            project cards from `projects`
     ├── Clients.jsx          organisation cards (replaced Feedbacks)
     ├── Contact.jsx          EmailJS form + EarthCanvas
-    ├── SocialIcons.jsx      single-colour social glyphs + phone-only row in About
+    ├── SocialIcons.jsx      single-colour glyphs (`SocialGlyph`): linkedin, whatsapp, email
     ├── LazyShow.jsx         viewport-gated mount
     ├── ErrorBoundary.jsx    generic boundary
     ├── Loader.jsx           drei progress loader
@@ -335,31 +336,32 @@ src/
 |            | Testimonials         | `testimonials`                                        |
 | `#contact` | Contact form + Earth | inline / EmailJS                                      |
 
-### 5.2 Projects (15, in display order)
+### 5.2 Projects (16, in display order)
 
-| #   | Project                                                                              | Stack                                      | Live                                    |
-| --- | ------------------------------------------------------------------------------------ | ------------------------------------------ | --------------------------------------- |
-| 1   | **Mukafi** bilingual (EN/AR, RTL) GCC end-of-service gratuity calculator             | Next.js, Tailwind, i18n                    | https://mukafi.com/en                   |
-| 2   | **Psychic Txt** live psychic chat & text-reading platform                            | Next.js, Bootstrap, Node, MUI, MSSQL       | https://www.psychictxt.com/             |
-| 3   | **MDMC (DRAP)** medical drug management for Pakistan's DRAP                          | React, Bootstrap, Node, MUI, MSSQL         | https://e.dra.gov.pk/login              |
-| 4   | **Psychic Txt Advisor Match Funnel** guided advisor-matching intake                  | Next.js, Tailwind, Node, MSSQL             | https://try.psychictxt.com/             |
-| 5   | **Psychic Vision** live psychic reading app marketing + credit checkout              | Next.js, Tailwind, Node, Stripe, MSSQL     | https://www.psychicvisionapp.com/       |
-| 6   | **Mi Vidente** Spanish-language tarot / psychic app platform                         | Next.js, Bootstrap, Node, Stripe, MSSQL    | https://mividenteapp.com/               |
-| 7   | **Reset Hypnosis** quit-vaping quiz funnel for a guided hypnosis programme           | React, Tailwind, Node, MySQL               | https://quiz.resethypnosis.com/welcome  |
-| 8   | **Wello Move** wellness platform, plans + expert consults                            | React, Node, Tailwind, MySQL               | https://quiz.joinwello.com/landing      |
-| 9   | **Sont (WOAH)** animal-disease tracking for the World Organisation for Animal Health | React, Bootstrap, Node, MUI, MSSQL         | https://sont-uat.woah.org/              |
-| 10  | **Techypedia** UK digital-solutions company site                                     | React/Next.js, Bootstrap, Node, MUI, MSSQL | https://techypedia.co.uk/               |
-| 11  | **PVSIS** WHO/WOAH veterinary & aquatic animal health services                       | React, Node, MUI, MSSQL                    | https://pvs-preprod.woah.org/           |
-| 12  | **True Closure** grief support & guided resources                                    | React, Tailwind CSS, PHP, MySQL            | https://join.trueclosureapp.com/landing |
-| 13  | **Sysreforms International** software house corporate site                           | React, Bootstrap, Redux                    | https://www.sysreforms.com/             |
-| 14  | **UNDP** UN home energy-efficiency programme (CMS, LMS, Energy modules)              | React, Bootstrap, Redux                    | https://www.undp.org/                   |
-| 15  | **Immigra Consultants** study-abroad student advisory                                | React, Redux, Bootstrap                    | https://www.immigraconsultants.com/     |
+| #   | Project                                                                                                                        | Stack                                                                              | Live                                    |
+| --- | ------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------- | --------------------------------------- |
+| 1   | **Mukafi** bilingual (EN/AR, RTL) GCC end-of-service gratuity calculator                                                       | Next.js, Tailwind, i18n                                                            | https://mukafi.com/en                   |
+| 2   | **Reset Hypnosis Blog CMS** custom blog CMS: drafts → scheduled → published → archived, categories, tags, media library, users | React, Vite, TypeScript, Node/Express, MySQL (API on AWS EC2, front end on Vercel) | https://blog.seekingreset.com/          |
+| 3   | **Psychic Txt** live psychic chat & text-reading platform                                                                      | Next.js, Bootstrap, Node, MUI, MSSQL                                               | https://www.psychictxt.com/             |
+| 4   | **MDMC (DRAP)** medical drug management for Pakistan's DRAP                                                                    | React, Bootstrap, Node, MUI, MSSQL                                                 | https://e.dra.gov.pk/login              |
+| 5   | **Psychic Txt Advisor Match Funnel** guided advisor-matching intake                                                            | Next.js, Tailwind, Node, MSSQL                                                     | https://try.psychictxt.com/             |
+| 6   | **Psychic Vision** live psychic reading app marketing + credit checkout                                                        | Next.js, Tailwind, Node, Stripe, MSSQL                                             | https://www.psychicvisionapp.com/       |
+| 7   | **Mi Vidente** Spanish-language tarot / psychic app platform                                                                   | Next.js, Bootstrap, Node, Stripe, MSSQL                                            | https://mividenteapp.com/               |
+| 8   | **Reset Hypnosis** quit-vaping quiz funnel for a guided hypnosis programme                                                     | React, Tailwind, Node, MySQL                                                       | https://quiz.resethypnosis.com/welcome  |
+| 9   | **Wello Move** wellness platform, plans + expert consults                                                                      | React, Node, Tailwind, MySQL                                                       | https://quiz.joinwello.com/landing      |
+| 10  | **Sont (WOAH)** animal-disease tracking for the World Organisation for Animal Health                                           | React, Bootstrap, Node, MUI, MSSQL                                                 | https://sont-uat.woah.org/              |
+| 11  | **Techypedia** UK digital-solutions company site                                                                               | React/Next.js, Bootstrap, Node, MUI, MSSQL                                         | https://techypedia.co.uk/               |
+| 12  | **PVSIS** WHO/WOAH veterinary & aquatic animal health services                                                                 | React, Node, MUI, MSSQL                                                            | https://pvs-preprod.woah.org/           |
+| 13  | **True Closure** grief support & guided resources                                                                              | React, Tailwind CSS, PHP, MySQL                                                    | https://join.trueclosureapp.com/landing |
+| 14  | **Sysreforms International** software house corporate site                                                                     | React, Bootstrap, Redux                                                            | https://www.sysreforms.com/             |
+| 15  | **UNDP** UN home energy-efficiency programme (CMS, LMS, Energy modules)                                                        | React, Bootstrap, Redux                                                            | https://www.undp.org/                   |
+| 16  | **Immigra Consultants** study-abroad student advisory                                                                          | React, Redux, Bootstrap                                                            | https://www.immigraconsultants.com/     |
 
-Screenshots live in `src/assets/` as **WebP** (`mukafi`, `psychicVision`, `miVidente`,
+Screenshots live in `src/assets/` as **WebP** (`mukafi`, `resetHypnosisBlog`, `psychicVision`, `miVidente`,
 `psyTry`, `resetHypnosis`, `psy`, `wello`, `sont`, `tech_pedia`, `drap`, `pvs`,
 `trueClosure`, `immi`, `sys1`, `undp`) and are exported through
 `src/assets/index.js`. Every project screenshot is WebP, capped at 1200 px wide,
-quality 80 the whole set is ~420 kB. `Works.jsx` only ever shows 4 cards until
+quality 80 the whole set is ~460 kB. `Works.jsx` only ever shows 4 cards until
 `load_more()`, so the order of the array is what decides which four a visitor
 sees first.
 
@@ -404,10 +406,16 @@ Three tiers of cards, then chips see `Tech.jsx`:
 | `the core stack:`    | `mernSkills`               | 4 `SkillCard`s, `lg:grid-cols-4`. The letters spell **MERN** this row is an acronym, so it takes exactly four entries.                              |
 | `frontend toolkit:`  | `frontendSkills`           | 5 `StackCard`s, `lg:grid-cols-5`. Next.js, JavaScript, TypeScript, Tailwind CSS, Material UI. Compact variant: 40 px letter mark, `p-6`, 3 bullets. |
 | featured             | `aiSkill`, `paymentsSkill` | 2 `FeatureCard`s, `lg:grid-cols-2`, mint / peach.                                                                                                   |
-| `also working with:` | `extraTech`                | chips                                                                                                                                               |
+| chip rows            | `extraTech`                | one row of chips per group, caption in a fixed `sm:w-44` column so every row's chips line up                                                      |
 
-`extraTech` chips: Stripe, Apple Pay, PayPal, AI Chatbots, OpenAI API, Claude
-API, Bootstrap, MySQL, MSSQL, Firebase, Git & GitHub, Figma.
+`extraTech` is an array of groups (`{ label, items }`), each item
+`{ name, highlight }`:
+
+- **Also working with:** Stripe, Apple Pay, PayPal, AI Chatbots, OpenAI API,
+  Claude API (highlighted pine), Bootstrap, MySQL, MSSQL, Git & GitHub, Figma.
+- **Cloud & hosting:** Vercel, Netlify, AWS EC2, AWS S3, Docker, Supabase,
+  Firebase.
+- **Testing:** Jest, React Testing Library, Playwright.
 
 > Anything promoted from a chip to a card must be **removed from `extraTech`**,
 > or it renders twice in the same section. Next.js, TypeScript and MUI were
@@ -415,6 +423,10 @@ API, Bootstrap, MySQL, MSSQL, Firebase, Git & GitHub, Figma.
 
 ## 6. Conventions
 
+- **Contact details live once, in `contact`** (`src/constants/index.js`): email,
+  WhatsApp, LinkedIn. The About card, the navbar's "Hire me", the social rail
+  and the contact form's mailto fallback all read it. Never paste a number or
+  address into a component: the old WhatsApp number had been copied into three.
 - **Content changes go in `src/constants/index.js`** components only map.
   Exceptions: the Hero and About prose live in their components (and the Hero
   intro is mirrored in `index.html`).

@@ -3,13 +3,14 @@ import { motion } from "framer-motion";
 
 import { styles } from "../styles";
 import { SectionWrapper } from "../hoc";
+import { contact } from "../constants";
 import { slideIn } from "../utils/motion";
 import LazyShow from "./LazyShow";
 
 const EarthCanvas = lazy(() => import("./canvas/Earth"));
 
 // Where the form delivers, and the address the fallback link opens.
-const CONTACT_EMAIL = "yousafadnan998@gmail.com";
+const CONTACT_EMAIL = contact.email;
 
 // EmailJS identifiers, env-first. The public key is public by design  it ships
 // in the bundle whatever we do  so this isn't about hiding it. It's so that

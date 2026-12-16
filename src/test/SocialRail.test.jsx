@@ -2,7 +2,6 @@ import { describe, expect, it } from "vitest";
 import { render, screen, within } from "@testing-library/react";
 
 import SocialRail from "../components/SocialRail";
-import SocialIcons from "../components/SocialIcons";
 import { socials } from "../constants";
 
 describe("social links", () => {
@@ -21,9 +20,9 @@ describe("social links", () => {
   // Every glyph id in the data must have artwork, or the rail shows an empty
   // 40px box with a working link and nothing to click on.
   it("has a glyph for every entry", () => {
-    const { container } = render(<SocialIcons />);
+    const { container } = render(<SocialRail />);
     const paths = [...container.querySelectorAll("a svg")].map(
-      (svg) => svg.querySelectorAll("path").length
+      (svg) => svg.querySelectorAll("path, rect").length
     );
     expect(paths).toHaveLength(socials.length);
     paths.forEach((count) => expect(count).toBeGreaterThan(0));

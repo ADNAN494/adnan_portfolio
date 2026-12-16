@@ -193,22 +193,30 @@ const Tech = () => {
         <FeatureCard skill={paymentsSkill} accent="ember" index={1} />
       </div>
 
-      <motion.div
-        variants={fadeIn("", "", 0.3, 1)}
-        className="mt-10 flex flex-wrap items-center gap-2"
-      >
-        <span className={`${styles.label} mr-2`}>Also working with</span>
-        {extraTech.map((tech) => (
-          <span
-            key={tech.name}
-            className={`text-[14px] font-semibold rounded-full px-4 py-1.5 border transition-colors ${
-              tech.highlight
-                ? "text-pine bg-pine-soft border-pine/25"
-                : "text-ink-body bg-surface border-line hover:border-ember/40 hover:text-ember"
-            }`}
-          >
-            {tech.name}
-          </span>
+      {/* One row per group. From sm the captions sit in a fixed-width column so
+          the chips of every row start on the same line; on phones each caption
+          takes its own line above its chips. */}
+      <motion.div variants={fadeIn("", "", 0.3, 1)} className="mt-10 space-y-4">
+        {extraTech.map((group) => (
+          <div key={group.label} className="flex flex-wrap items-center gap-2">
+            <span
+              className={`${styles.label} w-full sm:w-44 sm:shrink-0 sm:mr-2`}
+            >
+              {group.label}
+            </span>
+            {group.items.map((tech) => (
+              <span
+                key={tech.name}
+                className={`text-[14px] font-semibold rounded-full px-4 py-1.5 border transition-colors ${
+                  tech.highlight
+                    ? "text-pine bg-pine-soft border-pine/25"
+                    : "text-ink-body bg-surface border-line hover:border-ember/40 hover:text-ember"
+                }`}
+              >
+                {tech.name}
+              </span>
+            ))}
+          </div>
         ))}
       </motion.div>
     </>

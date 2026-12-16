@@ -5,7 +5,7 @@ import { styles } from "../styles";
 import { stats, services } from "../constants";
 import { SectionWrapper } from "../hoc";
 import { fadeIn, textVariant } from "../utils/motion";
-import SocialIcons from "./SocialIcons";
+import ContactCard from "./ContactCard";
 
 const StatCard = ({ value, label, index }) => (
   <motion.div
@@ -33,7 +33,13 @@ const About = () => {
         </h2>
       </motion.div>
 
-      <div className="mt-12 grid lg:grid-cols-2 grid-cols-1 gap-12 items-start">
+      {/* Three grid items: the essay's start (left), its continuation beside the
+          stats (right) and the contact card. From xl the right column spans two
+          rows and the card drops into the second row of the left one, directly
+          under the prose, filling the space the shorter left column leaves.
+          Between lg and xl the two columns come out level, so the card spans
+          both instead of adding height to one. Below lg it closes the section. */}
+      <div className="mt-12 grid lg:grid-cols-2 grid-cols-1 gap-12 items-start xl:grid-rows-[auto_1fr]">
         <motion.div variants={fadeIn("", "", 0.1, 1)}>
           <p className={styles.bodyText}>
             I'm Adnan Yousaf, a full-stack developer. For{" "}
@@ -81,14 +87,9 @@ const About = () => {
             your documents and policies, and automation that removes hours of
             manual work a week.
           </p>
-
-          {/* Phones only  from md up the links sit on the fixed left rail. */}
-          <div className="mt-8 md:hidden">
-            <SocialIcons />
-          </div>
         </motion.div>
 
-        <div>
+        <div className="xl:row-span-2">
           <div className="grid grid-cols-2 gap-5">
             {stats.map((stat, index) => (
               <StatCard key={stat.label} index={index} {...stat} />
@@ -143,6 +144,8 @@ const About = () => {
             </p>
           </motion.div>
         </div>
+
+        <ContactCard className="lg:col-span-2 xl:col-span-1" />
       </div>
     </div>
   );

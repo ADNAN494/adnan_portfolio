@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { styles } from "../styles";
-import { navLinks } from "../constants";
+import { contact, navLinks } from "../constants";
 
 // Height of the band across the middle of the viewport that decides which
 // section is "current". Expressed as top/bottom insets, so -45%/-50% leaves a
@@ -134,7 +134,7 @@ const Navbar = () => {
             ))}
           </ul>
           <a
-            href="https://api.whatsapp.com/send?phone=923408752827"
+            href={contact.whatsapp.href}
             target="_blank"
             rel="noopener noreferrer"
             className="font-heading text-[14px] font-bold bg-ink text-canvas px-5 py-2.5 rounded-full hover:bg-ember transition-colors"
@@ -224,7 +224,7 @@ const Navbar = () => {
               ))}
               <li className="mt-1 pt-2 border-t border-line">
                 <a
-                  href="https://api.whatsapp.com/send?phone=923408752827"
+                  href={contact.whatsapp.href}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex justify-center rounded-xl px-4 py-3 bg-ink text-canvas font-heading font-bold text-[15px] hover:bg-ember transition-colors"

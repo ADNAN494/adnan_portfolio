@@ -1,7 +1,5 @@
 import React from "react";
 
-import { socials } from "../constants";
-
 // Single-colour glyphs, drawn in currentColor so they take the theme's ink and
 // turn ember on hover. This is the same artwork the old icons used, minus the
 // brand-coloured circles behind it  two blues and a green fought the
@@ -20,8 +18,18 @@ const GLYPHS = {
       />
     </>
   ),
-  facebook: (
-    <path d="M46.4927 38.6403L47.7973 30.3588H39.7611V24.9759C39.7611 22.7114 40.883 20.4987 44.4706 20.4987H48.1756V13.4465C46.018 13.1028 43.8378 12.9168 41.6527 12.8901C35.0385 12.8901 30.7204 16.8626 30.7204 24.0442V30.3588H23.3887V38.6403H30.7204V58.671H39.7611V38.6403H46.4927Z" />
+  // Stroked rather than filled, at a weight that sits with the filled glyphs.
+  email: (
+    <g
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="4.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <rect x="13" y="19" width="46" height="34" rx="6" />
+      <path d="M15 23L36 38.5L57 23" />
+    </g>
   ),
 };
 
@@ -37,32 +45,3 @@ export const SocialGlyph = ({ id, size = 24, className = "" }) => (
     {GLYPHS[id]}
   </svg>
 );
-
-// Phones only. From md up the same links live on the fixed left rail
-// (SocialRail.jsx), which has no room beside a 24px phone gutter  so on a
-// phone they stay here, at the end of the About copy, as squared tiles that
-// match the rail's look rather than the old coloured circles.
-const SocialIcons = () => (
-  <div className="md:hidden">
-    <p className="text-[12px] font-bold uppercase tracking-[0.12em] text-ember text-glow-ember">
-      Find me on
-    </p>
-    <ul className="mt-3 flex gap-3">
-      {socials.map((social) => (
-        <li key={social.id}>
-          <a
-            href={social.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={social.name}
-            className="w-11 h-11 rounded-xl border border-ember/40 bg-surface text-ember box-glow-ember flex items-center justify-center transition-all duration-200 hover:border-ember/70 hover:box-glow-ember-strong"
-          >
-            <SocialGlyph id={social.id} size={26} className="glow-ember" />
-          </a>
-        </li>
-      ))}
-    </ul>
-  </div>
-);
-
-export default SocialIcons;
