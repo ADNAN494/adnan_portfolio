@@ -43,16 +43,38 @@ EC2, AWS S3, Docker, Supabase, plus Firebase moved in from the first row) and
 **Testing** (Jest, React Testing Library, Playwright). `extraTech` became an
 array of `{ label, items }` groups. Not tested here: Adnan is checking it.
 
+### [x] Open list checked against the code
+
+Most of the open list below had already been fixed in code without the list
+being updated. Closed after reading the source:
+
+- **Contact form reported success on failure** (was P1). The `catch` in
+  `Contact.jsx` now sets an error status, keeps every field as typed, and offers
+  a mailto link with the message filled in.
+- **EmailJS IDs inline** (was P1). Read from `VITE_EMAILJS_*` with the
+  production IDs as fallback; `.env.example` documents them, and dev warns when
+  they're unset.
+- **Placeholder testimonials** (was P2). Replaced by the `Clients` section:
+  real organisations from the Experience and Projects data, no quotes, no faces.
+- **Earth didn't auto-rotate** (was P2). Its frameloop is `"always"` on screen
+  and `"never"` off screen, `"demand"` under reduced motion.
+- **Typos in project content** (was P2). Fixed; `constants.test.js` now fails
+  on `boostrap`.
+- **Three.js chunk 740 kB** (was P2). `manualChunks` splits `three` / `r3f` /
+  `motion`, and the GLTF loader only loads with the Earth. See ARCHITECTURE §2.
+- **Navbar active link** (was P3). Tracks scroll with an IntersectionObserver
+  band across the middle of the viewport.
+- **No reduced-motion handling** (was P3). Three layers now; see ARCHITECTURE
+  §6.
+- **No `og:` / Twitter meta** (was P3). In `index.html`, absolute URLs, 1200×630
+  `og.png`.
+- **No test setup** (was P3). Vitest + jsdom + Testing Library, 9 suites in
+  `src/test/`.
+
 ### [x] New project: Reset Hypnosis Blog CMS
 
 Second in the grid (React, Vite, TypeScript; Express + MySQL on EC2; front end
 on Vercel). `Projects shipped` is now 16.
-
-### [ ] Theme tests fail on Node 26 (P2)
-
-The 6 tests in `ThemeToggle.test.jsx` fail with `localStorage` undefined, with or
-without the changes above. Node 26 ships its own global `localStorage`, which
-hides jsdom's. Pin Node ≤ 24 for tests, or stub `localStorage` in the test setup.
 
 ---
 
@@ -405,7 +427,7 @@ because r3f's global rAF loop cancels itself when no root wants a frame and
 `setFrameloop()` does not restart it. The probe no longer calls `loseContext()`.
 `SafeCanvas` detects `webglcontextcreationerror` in the capture phase and makes
 every canvas on the page stand down instead of retrying into the block. Full
-walkthrough in [ARCHITECTURE.md §3.2](./ARCHITECTURE.md#32-why-contexts-were-being-blocked-the-second-worse-root-cause).
+walkthrough in [ARCHITECTURE.md §3.2](./ARCHITECTURE.md#32-web-page-caused-context-loss-and-was-blocked).
 
 **Measured** on the built site, 8 scroll cycles (Playwright, instrumented
 `loseContext`): before **10 forced losses / 12 contexts created**; after
@@ -515,78 +537,37 @@ the disc should read "The 3D model couldn't be loaded."; rename it back and
 
 ## Open P1
 
-### [ ] Contact form reports success when EmailJS fails
+### [ ] Make sure the old `7lWL…` value was rotated
 
-[`Contact.jsx`](../src/components/Contact.jsx) sets
-`status: { type: "success" }` in **both** the `try` and the `catch`. A visitor
-whose message never sent is told "Message sent thank you!" and the form is
-cleared, so the message is gone with no way to recover it. Show a real failure
-state with a mailto fallback, and keep the field values so nothing is lost.
-
-### [ ] Stray credential-shaped comment in `Contact.jsx`
-
-Line ~12 carries a bare `// 7lWL2GUOhoPuvPumyTuPQ`. If that is an EmailJS
-private key or any other secret, rotate it and delete the line. Even if it is
-inert, it should not sit in a public repo.
-
-### [ ] Move EmailJS IDs to env vars
-
-`service_9f24tvg`, `template_28wreop` and the public key are inline in
-`Contact.jsx`. The public key is public by design, but env vars
-(`import.meta.env.VITE_EMAILJS_*`, `.env` is already gitignored) make rotating
-and swapping between prod/test templates a config change rather than a code edit.
+The credential-shaped comment is gone from `Contact.jsx`, but the repo is public
+and the value is still in its history (added in `cae25e7`, removed in
+`7aae35d`). If it was an EmailJS private key or any other secret, rotate it.
+Deleting the line did not un-publish it. Close this once it's rotated, or once
+you've confirmed it was never a secret.
 
 ---
 
 ## Open P2
 
-### [ ] Placeholder testimonials
+### [ ] Theme tests fail on Node 26
 
-`testimonials` in `constants/index.js` uses invented names (Sara Lee, Chris
-Brown, Lisa Wang) with `randomuser.me` stock photos. Real quotes from the
-Sysreforms / Optymyze / freelance work would carry far more weight and stock
-faces on a testimonial card read as fake to anyone who has seen randomuser.me.
-
-### [ ] Earth may not actually auto-rotate
-
-`Earth.jsx` combines `frameloop='demand'` with drei's `<OrbitControls autoRotate>`.
-Under `demand`, frames render only when something calls `invalidate()`, and
-`autoRotate` has nothing to trigger it so the globe may sit still until the
-user drags it. Either switch that canvas to `frameloop='always'` (it already
-unmounts/idles when off screen) or drive `invalidate()` from a `useFrame` tick.
-
-### [ ] Typos in public-facing content
-
-In `constants/index.js`: `"Immigra Conslutant"` → _Immigra Consultants_,
-`"boostrap"` → _bootstrap_ (appears ~8 times as a tech tag),
-`"Sysreform's International"` → _Sysreforms International_. These render on the
-project cards where visitors read them.
-
-### [ ] Three.js chunk is 740 kB (202 kB gzip)
-
-The build warns about it. It is already lazy nothing downloads until a canvas
-is needed so this is not an LCP problem, but a `manualChunks` split of
-three / fiber / drei would let the starfield load without pulling in everything
-the Earth model needs.
+The 6 tests in `ThemeToggle.test.jsx` fail with `localStorage` undefined.
+Node 26 ships its own global `localStorage`, which hides jsdom's. Pin Node ≤ 24
+for tests, or stub `localStorage` in `src/test/setup.js`.
 
 ---
 
 ## Open P3
 
-- [ ] Re-render `public/og.png` in the light palette so link previews match the
-      site (it is still the dark design).
-- [ ] `<Navbar>` has no active-link highlight tied to scroll position beyond the
-      click handler; an IntersectionObserver-driven version would track properly.
-- [ ] No `prefers-reduced-motion` handling. The hero letter-stagger, timeline
-      reveals and rotating starfield all animate regardless. A media-query guard
-      that drops to `initial={false}` would be a real accessibility win.
-- [ ] Add `og:image` / Twitter card meta to `index.html` so shared links preview.
+- [ ] Re-render `public/og.png` in the current type. Its palette is fine: it's
+      the dark design, and dark is the default theme. But it is still set in the
+      pre-2026-09-25 faces (a wide display headline and Inter), not Plus Jakarta
+      Sans.
 - [ ] `dist/` exists in the working tree; it is gitignored and untracked, so it is
-      only local clutter safe to delete between builds.
+      only local clutter, safe to delete between builds.
 - [ ] Revisit `<React.StrictMode>` after upgrading to `@react-three/fiber` 9 +
-      React 19, which fixes the remount handling that forced us to drop it (§3.1).
-- [ ] No test setup at all. Even a smoke test that renders `<App />` with WebGL
-      stubbed would catch the class of crash fixed above.
+      React 19, which fixes the remount handling that forced us to drop it
+      (ARCHITECTURE §3.1). Still on r3f 8.11 / React 18.
 
 ---
 
@@ -597,4 +578,4 @@ the Earth model needs.
 | Every few months | `npx update-browserslist-db@latest` when the build warns                                                                                       |
 | Per new project  | Add to `projects` in `constants/index.js`, screenshot in `src/assets/`, export from `src/assets/index.js`, then update §5.2 of ARCHITECTURE.md |
 | Per new role     | Add to `experiences`; keep dates absolute                                                                                                      |
-| Before deploy    | `npm run build && npm run preview`, then check the console for WebGL / hydration warnings                                                      |
+| Before deploy    | `npm test`, then `npm run build && npm run preview` and check the console for WebGL / hydration warnings                                       |

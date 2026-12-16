@@ -18,6 +18,7 @@ job is a data edit, not a component edit.
 | Animation         | Framer Motion 9 (scroll reveals, hero letter stagger), `react-simple-typewriter`                        |
 | 3D                | Three.js 0.149, `@react-three/fiber` 8, `@react-three/drei` 9, `maath` (star positions)                 |
 | Contact form      | `@emailjs/browser` (dynamically imported on submit)                                                     |
+| Tests             | Vitest 0.34 + jsdom, Testing Library (`@testing-library/react`, `jest-dom`); setup in `src/test/setup.js` |
 
 Fonts: **Plus Jakarta Sans** (variable, 400–800) for everything a visitor
 reads: headings 800, card titles 800, buttons 700, captions 700 uppercase, and
@@ -92,14 +93,17 @@ main.jsx ── waits 2 rAFs (or a 300 ms fallback for hidden tabs) so the brows
             paints the shell before React replaces #root.
             NO <React.StrictMode>  see §3.1
     │
-App.jsx ── Navbar
+App.jsx ── <MotionConfig reducedMotion="user">   (see §6, reduced motion)
+           Navbar
+           ThemeToggle                    fixed right edge
+           SocialRail                     fixed left edge, md+
            main
              ├─ .dot-grid › Hero          (+ lazy StarsCanvas, deferred to requestIdleCallback)
-             ├─ About      #about
+             ├─ About      #about         (+ ContactCard)
              ├─ Experience #work
              ├─ Tech       #skills
              ├─ Works      #project
-             ├─ Clients
+             ├─ Clients                   (no anchor, not in the nav)
              └─ relative z-0
                   ├─ Contact  #contact    (+ lazy EarthCanvas inside LazyShow)
                   └─ LazyShow › lazy StarsCanvas   (absolute, z-[-1] backdrop)
@@ -107,8 +111,14 @@ App.jsx ── Navbar
 
 **Performance strategy** (why the code looks the way it does):
 
-- `React.lazy` on both canvases keeps Three.js (~740 kB / 202 kB gzip) out of
-  the initial bundle. It only downloads once a canvas is actually needed.
+- `React.lazy` on both canvases keeps Three.js out of the initial bundle. It
+  only downloads once a canvas is actually needed.
+- `manualChunks` in `vite.config.js` splits it by owner: `three` (~606 kB /
+  159 kB gzip), `r3f` (fiber + shared drei, ~131 / 43), and `motion`
+  (framer-motion, ~102 / 34). The Earth chunk (GLTF loader + OrbitControls,
+  ~95 / 29) loads only at the contact section, so the starfield never pulls
+  it in. `chunkSizeWarningLimit` is 650 so the warning still fires if `three`
+  grows. Sizes are from the comment in `vite.config.js`; re-measure on upgrade.
 - [`LazyShow`](../src/components/LazyShow.jsx) mounts children only when the
   wrapper scrolls within 400 px of the viewport, then disconnects a one-way
   gate for heavy chunks (Earth GLTF, star field).
@@ -230,7 +240,11 @@ log, the GPU dropped us.
   "3D is paused while the graphics driver recovers." with no retry link.
 
 Canvases are still created once and paused off screen (`frameloop="never"`,
-then `ResumeOnVisible` → `invalidate()` on the way back). That is now a
+then `ResumeOnVisible` → `invalidate()` on the way back). Both helpers live in
+`canvas/visibility.jsx`: `useNearViewport()` (an IntersectionObserver with a
+200px margin that never disconnects) and `ResumeOnVisible`. Each canvas picks
+its frameloop as `reduced ? "demand" : visible ? "always" : "never"`, so under
+"reduce motion" the starfield and globe paint once and hold still. That is now a
 performance choice, not a block-avoidance rule: rebuilding a context and
 re-uploading the Earth model on every scroll pass is expensive.
 `ResumeOnVisible` is still load-bearing. r3f's rAF loop is global across roots
@@ -267,8 +281,10 @@ canvas/SafeCanvas.jsx               ErrorBoundary + <Canvas>. Failure reasons:
                                     retry, then hand over to `fallback`.
                                     gl defaults: low-power, preserveDrawingBuffer
                                     off, failIfMajorPerformanceCaveat off.
-    ├─ canvas/Stars.jsx   paused off screen; antialias off
-    └─ canvas/Earth.jsx   GLTF from /public/planet; paused off screen; dpr ≤ 1.5
+    ├─ canvas/visibility.jsx  useNearViewport() + ResumeOnVisible, shared by both
+    ├─ canvas/Stars.jsx   paused off screen; antialias off; still under reduced motion
+    └─ canvas/Earth.jsx   GLTF from /public/planet; auto-rotates while on screen
+                          (not under reduced motion); paused off screen; dpr ≤ 1.5
 ```
 
 `fallback` is a node **or** a function `({ reason, retry }) => node`, so a caller
@@ -289,19 +305,23 @@ Earth model downloads.
 ```
 src/
 ├── main.jsx                 entry; deferred mount
-├── App.jsx                  section composition
+├── App.jsx                  section composition inside <MotionConfig reducedMotion="user">
 ├── index.css                base colours, focus ring, .dot-grid hero ground, scrollbar,
 │                            glow utilities, .canvas-loader
 ├── styles.js                shared type scale (hero, section heads, eyebrow, bodyText)
 ├── constants/index.js       ALL content: navLinks, contact, socials, stats, mernSkills,
 │                            aiSkill, paymentsSkill, extraTech, experiences, clients, projects
 ├── assets/index.js          image barrel (screenshots + company logos)
-├── hoc/SectionWrapper.jsx   section shell: anchor + stagger + padding
+├── hoc/SectionWrapper.jsx   section shell: anchor + stagger + padding (exported via hoc/index.js)
 ├── utils/motion.js          fadeIn / slideIn / textVariant / staggerContainer
 ├── utils/webgl.js           WebGL probe ("ok" / "blocked" / "unsupported")
 ├── utils/theme.js           light/dark store: getTheme / setTheme / useTheme
-├── utils/useMediaQuery.js    live CSS media query match (see the §6 variants rule)
-└── components/
+├── utils/useMediaQuery.js   live CSS media query match (see the §6 variants rule)
+├── utils/useReducedMotion.js  OS "reduce motion" setting, live; for what framer-motion
+│                            doesn't own (typewriter, starfield, globe)
+├── test/                    Vitest suites; setup.js + mocks.js stub IntersectionObserver,
+│                            ResizeObserver, matchMedia and WebGL for jsdom
+└── components/              index.js re-exports the sections App.jsx renders
     ├── Navbar.jsx           scroll-aware nav, mobile drawer
     ├── ThemeToggle.jsx      floating light/dark switch, circle-reveal transition
     ├── SocialRail.jsx       fixed left-edge social links (md+), staged entrance
@@ -309,15 +329,15 @@ src/
     ├── About.jsx            intro + stat cards + ContactCard (grid placement: see the comment there)
     ├── ContactCard.jsx      "Let's talk" card: email (with copy), WhatsApp, LinkedIn
     ├── Experience.jsx       role switcher (tabs + one panel) from `experiences`
-    ├── Tech.jsx             MERN cards + AI + payments + extraTech chips
+    ├── Tech.jsx             MERN cards + frontend cards + AI/payments + grouped extraTech chip rows
     ├── Works.jsx            project cards from `projects`
-    ├── Clients.jsx          organisation cards (replaced Feedbacks)
+    ├── Clients.jsx          organisation cards from `clients` (replaced the fake testimonials)
     ├── Contact.jsx          EmailJS form + EarthCanvas
     ├── SocialIcons.jsx      single-colour glyphs (`SocialGlyph`): linkedin, whatsapp, email
     ├── LazyShow.jsx         viewport-gated mount
     ├── ErrorBoundary.jsx    generic boundary
     ├── Loader.jsx           drei progress loader
-    └── canvas/{SafeCanvas,Stars,Earth}.jsx
+    └── canvas/{SafeCanvas,Stars,Earth,visibility}.jsx
 ```
 
 ---
@@ -329,11 +349,11 @@ src/
 | Anchor     | Section              | Source data                                           |
 | ---------- | -------------------- | ----------------------------------------------------- |
 |            | Hero                 | inline                                                |
-| `#about`   | About + stats        | `stats`                                               |
+| `#about`   | About + stats        | `stats`, `services`, `contact`                        |
 | `#work`    | Experience switcher  | `experiences`                                         |
-| `#skills`  | Skills / tech        | `mernSkills`, `aiSkill`, `paymentsSkill`, `extraTech` |
+| `#skills`  | Skills / tech        | `mernSkills`, `frontendSkills`, `aiSkill`, `paymentsSkill`, `extraTech` |
 | `#project` | Projects             | `projects`                                            |
-|            | Testimonials         | `testimonials`                                        |
+|            | Clients              | `clients` (WOAH, WHO, UNDP, DRAP, Psychic Txt, Techypedia) |
 | `#contact` | Contact form + Earth | inline / EmailJS                                      |
 
 ### 5.2 Projects (16, in display order)
@@ -361,9 +381,9 @@ Screenshots live in `src/assets/` as **WebP** (`mukafi`, `resetHypnosisBlog`, `p
 `psyTry`, `resetHypnosis`, `psy`, `wello`, `sont`, `tech_pedia`, `drap`, `pvs`,
 `trueClosure`, `immi`, `sys1`, `undp`) and are exported through
 `src/assets/index.js`. Every project screenshot is WebP, capped at 1200 px wide,
-quality 80 the whole set is ~460 kB. `Works.jsx` only ever shows 4 cards until
-`load_more()`, so the order of the array is what decides which four a visitor
-sees first.
+quality 80 the whole set is ~460 kB. `Works.jsx` shows 4 cards, and each
+"Load more projects" press adds 4 more, so the order of the array is what
+decides which four a visitor sees first.
 
 ### 5.3 Experience
 
@@ -470,6 +490,16 @@ Three tiers of cards, then chips see `Tech.jsx`:
   don't call `forceContextLoss()` from component cleanup r3f owns teardown.
 - Motion variants come from `src/utils/motion.js`; don't inline new ones unless
   they're single-use (as in the hero letter stagger).
+- **Reduced motion is covered in three layers.**
+  - `<MotionConfig reducedMotion="user">` in `App.jsx` handles every
+    framer-motion animation: transforms and layout drop, opacity fades stay.
+  - Anything framer-motion doesn't own reads `utils/useReducedMotion()` and
+    stops: the hero typewriter, the starfield, the globe's auto-rotate (see
+    also `ThemeToggle` and `Experience`).
+  - The `prefers-reduced-motion` block at the end of `index.css` covers what
+    the browser animates: smooth scrolling and the CSS hover lifts.
+
+  New continuous motion must opt into one of these.
 - **Nothing may translate content past the right edge.** A phone browser widens
   its layout viewport to fit horizontal overflow and never narrows it again, so
   a 0.6 s entry animation that overshoots leaves every section on the page
@@ -496,5 +526,14 @@ Three tiers of cards, then chips see `Tech.jsx`:
 npm run dev       # vite dev server → http://localhost:5173
 npm run build     # production build → dist/
 npm run preview   # serve dist/
+npm test          # vitest run (jsdom)
+npm run test:watch
 npx update-browserslist-db@latest   # refresh caniuse-lite when Vite warns
+```
+
+Known: the 6 tests in `ThemeToggle.test.jsx` fail on Node 26, whose built-in
+global `localStorage` hides jsdom's (see TODO.md, Open P2).
+
+```bash
+cp .env.example .env   # optional: point the contact form at your own EmailJS IDs
 ```
