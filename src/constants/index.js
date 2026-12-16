@@ -18,6 +18,7 @@ import {
   miVidente,
   mukafi,
   marketingDrift,
+  fieldtek,
   opy,
 } from "../assets";
 
@@ -86,7 +87,7 @@ const stats = [
     label: "Years experience",
   },
   {
-    value: "17",
+    value: "18",
     label: "Projects shipped",
   },
   {
@@ -451,62 +452,6 @@ const projects = [
     source_code_link: "https://mukafi.com/en",
   },
   {
-    name: "Marketing Drift",
-    description:
-      "The website of Marketing Drift, a strategic digital marketing agency. It presents the agency's services (SEO, social media, content and performance marketing, digital strategy and brand visibility) across home, services, work, about, insights and contact pages, in an editorial design built to turn visitors into enquiries. Built with Next.js and Tailwind CSS, with pages pre-rendered and served from Vercel.",
-
-    tags: [
-      {
-        name: "next",
-        color: "blue-text-gradient",
-      },
-      {
-        name: "tailwind",
-        color: "pink-text-gradient",
-      },
-      {
-        name: "vercel",
-        color: "green-text-gradient",
-      },
-    ],
-    image: marketingDrift,
-    source_code_link: "https://www.marketingdriift.com/",
-  },
-  {
-    name: "Reset Hypnosis Blog CMS",
-    description:
-      "A custom content management system behind the Reset Hypnosis blog. Editors write, schedule, publish and archive posts, organise them by category and tag, import existing documents and keep images in a shared media library, while administrators manage who has access. The React and TypeScript front end runs on Vercel, with a Node/Express API and MySQL database on AWS.",
-
-    tags: [
-      {
-        name: "react",
-        color: "blue-text-gradient",
-      },
-      {
-        name: "typescript",
-        color: "pink-text-gradient",
-      },
-      {
-        name: "express",
-        color: "green-text-gradient",
-      },
-      {
-        name: "mysql",
-        color: "blue-text-gradient",
-      },
-      {
-        name: "aws ec2",
-        color: "pink-text-gradient",
-      },
-      {
-        name: "vercel",
-        color: "green-text-gradient",
-      },
-    ],
-    image: resetHypnosisBlog,
-    source_code_link: "https://blog.seekingreset.com/",
-  },
-  {
     name: "Psychic Txt",
     description:
       "PsychicTxt is an online platform offering live psychic chat and text-based readings, connecting clients with professional psychics for real-time guidance on relationships, personal growth, and future insights.",
@@ -565,6 +510,84 @@ const projects = [
     ],
     image: drap,
     source_code_link: "https://e.dra.gov.pk/login",
+  },
+  {
+    name: "Marketing Drift",
+    description:
+      "The website of Marketing Drift, a strategic digital marketing agency. It presents the agency's services (SEO, social media, content and performance marketing, digital strategy and brand visibility) across home, services, work, about, insights and contact pages, in an editorial design built to turn visitors into enquiries. Built with Next.js and Tailwind CSS, with pages pre-rendered and served from Vercel.",
+
+    tags: [
+      {
+        name: "next",
+        color: "blue-text-gradient",
+      },
+      {
+        name: "tailwind",
+        color: "pink-text-gradient",
+      },
+      {
+        name: "vercel",
+        color: "green-text-gradient",
+      },
+    ],
+    image: marketingDrift,
+    source_code_link: "https://www.marketingdriift.com/",
+  },
+  {
+    name: "Fieldtek Services",
+    description:
+      "The website of Fieldtek Services Ltd, a UK-registered IT technical services company that sends skilled engineers to client sites worldwide. It sets out six services (IT field engineering, networking, data centre engineering, structured cabling, remote support and 24/7 managed IT support) and the assess, arrive, resolve, deliver process behind them, with every page leading to a call or an enquiry. Built with Next.js and Tailwind CSS, with pages pre-rendered and served from Vercel.",
+
+    tags: [
+      {
+        name: "next",
+        color: "blue-text-gradient",
+      },
+      {
+        name: "tailwind",
+        color: "pink-text-gradient",
+      },
+      {
+        name: "vercel",
+        color: "green-text-gradient",
+      },
+    ],
+    image: fieldtek,
+    source_code_link: "https://www.fieldtekservices.co.uk/",
+  },
+  {
+    name: "Reset Hypnosis Blog CMS",
+    description:
+      "A custom content management system behind the Reset Hypnosis blog. Editors write, schedule, publish and archive posts, organise them by category and tag, import existing documents and keep images in a shared media library, while administrators manage who has access. The React and TypeScript front end runs on Vercel, with a Node/Express API and MySQL database on AWS.",
+
+    tags: [
+      {
+        name: "react",
+        color: "blue-text-gradient",
+      },
+      {
+        name: "typescript",
+        color: "pink-text-gradient",
+      },
+      {
+        name: "express",
+        color: "green-text-gradient",
+      },
+      {
+        name: "mysql",
+        color: "blue-text-gradient",
+      },
+      {
+        name: "aws ec2",
+        color: "pink-text-gradient",
+      },
+      {
+        name: "vercel",
+        color: "green-text-gradient",
+      },
+    ],
+    image: resetHypnosisBlog,
+    source_code_link: "https://blog.seekingreset.com/",
   },
   {
     name: "Psychic Txt  Advisor Match Funnel",

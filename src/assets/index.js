@@ -21,6 +21,7 @@ import resetHypnosisBlog from "./reset-hypnosis-blog-cms.webp";
 import miVidente from "./mi-vidente.webp";
 import mukafi from "./mukafi.webp";
 import marketingDrift from "./marketing-drift.webp";
+import fieldtek from "./fieldtek.webp";
 import opy from "./ot-logo.png";
 
 export {
@@ -45,5 +46,6 @@ export {
   miVidente,
   mukafi,
   marketingDrift,
+  fieldtek,
   opy
 };

@@ -10,18 +10,26 @@ fix · **P3** polish.
 
 ## Done 2026-12-16
 
-### [x] New project: Marketing Drift
+### [x] New projects: Marketing Drift and Fieldtek Services; grid reordered
 
-Second in the grid, after Mukafi
-([marketingdriift.com](https://www.marketingdriift.com/), with the double "i"
-in the domain; the brand itself is "Marketing Drift"). This is a strategic
-digital-marketing agency site built with Next.js and Tailwind, pre-rendered on
-Vercel. The tags are `next`, `tailwind` and `vercel`. No backend is claimed,
-because the live site shows none. The screenshot is the hero, saved as
-`marketing-drift.webp` (1200×644, q80, 49 kB). `Projects shipped` is now 17.
-The four cards a visitor sees first are now Mukafi, Marketing Drift, Reset
-Hypnosis Blog CMS and Psychic Txt. MDMC (DRAP) moved to fifth, behind "Load
-more".
+- **Marketing Drift**
+  ([marketingdriift.com](https://www.marketingdriift.com/)). The domain has a
+  double "i"; the brand itself is "Marketing Drift". A strategic
+  digital-marketing agency site. Screenshot: `marketing-drift.webp`
+  (1200×644, 49 kB).
+- **Fieldtek Services**
+  ([fieldtekservices.co.uk](https://www.fieldtekservices.co.uk/)). The site of
+  a UK-registered IT field-engineering company: six services, the
+  assess → arrive → resolve → deliver process, and calls to get in touch.
+  Screenshot: `fieldtek.webp` (1200×629, 33 kB).
+- **Stack:** both are Next.js and Tailwind, pre-rendered on Vercel, tagged
+  `next`, `tailwind` and `vercel`. No backend is claimed, because neither live
+  site shows one.
+- **New order:** Adnan's call. Mukafi, Psychic Txt and MDMC (DRAP) come first,
+  then Marketing Drift and Fieldtek, then everything else in its previous
+  order. The four cards a visitor sees before "Load more" are Mukafi, Psychic
+  Txt, MDMC and Marketing Drift.
+- `Projects shipped` is now 18.
 
 ### [x] "Let's talk" contact card in About (P2)
 

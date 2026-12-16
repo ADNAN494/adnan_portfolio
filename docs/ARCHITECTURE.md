@@ -356,33 +356,34 @@ src/
 |            | Clients              | `clients` (WOAH, WHO, UNDP, DRAP, Psychic Txt, Techypedia) |
 | `#contact` | Contact form + Earth | inline / EmailJS                                      |
 
-### 5.2 Projects (17, in display order)
+### 5.2 Projects (18, in display order)
 
 | #   | Project                                                                                                                        | Stack                                                                              | Live                                    |
 | --- | ------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------- | --------------------------------------- |
 | 1   | **Mukafi** bilingual (EN/AR, RTL) GCC end-of-service gratuity calculator                                                       | Next.js, Tailwind, i18n                                                            | https://mukafi.com/en                   |
-| 2   | **Marketing Drift** strategic digital-marketing agency site: services, work, insights, contact                                 | Next.js, Tailwind (pre-rendered on Vercel)                                         | https://www.marketingdriift.com/        |
-| 3   | **Reset Hypnosis Blog CMS** custom blog CMS: drafts → scheduled → published → archived, categories, tags, media library, users | React, Vite, TypeScript, Node/Express, MySQL (API on AWS EC2, front end on Vercel) | https://blog.seekingreset.com/          |
-| 4   | **Psychic Txt** live psychic chat & text-reading platform                                                                      | Next.js, Bootstrap, Node, MUI, MSSQL                                               | https://www.psychictxt.com/             |
-| 5   | **MDMC (DRAP)** medical drug management for Pakistan's DRAP                                                                    | React, Bootstrap, Node, MUI, MSSQL                                                 | https://e.dra.gov.pk/login              |
-| 6   | **Psychic Txt Advisor Match Funnel** guided advisor-matching intake                                                            | Next.js, Tailwind, Node, MSSQL                                                     | https://try.psychictxt.com/             |
-| 7   | **Psychic Vision** live psychic reading app marketing + credit checkout                                                        | Next.js, Tailwind, Node, Stripe, MSSQL                                             | https://www.psychicvisionapp.com/       |
-| 8   | **Mi Vidente** Spanish-language tarot / psychic app platform                                                                   | Next.js, Bootstrap, Node, Stripe, MSSQL                                            | https://mividenteapp.com/               |
-| 9   | **Reset Hypnosis** quit-vaping quiz funnel for a guided hypnosis programme                                                     | React, Tailwind, Node, MySQL                                                       | https://quiz.resethypnosis.com/welcome  |
-| 10  | **Wello Move** wellness platform, plans + expert consults                                                                      | React, Node, Tailwind, MySQL                                                       | https://quiz.joinwello.com/landing      |
-| 11  | **Sont (WOAH)** animal-disease tracking for the World Organisation for Animal Health                                           | React, Bootstrap, Node, MUI, MSSQL                                                 | https://sont-uat.woah.org/              |
-| 12  | **Techypedia** UK digital-solutions company site                                                                               | React/Next.js, Bootstrap, Node, MUI, MSSQL                                         | https://techypedia.co.uk/               |
-| 13  | **PVSIS** WHO/WOAH veterinary & aquatic animal health services                                                                 | React, Node, MUI, MSSQL                                                            | https://pvs-preprod.woah.org/           |
-| 14  | **True Closure** grief support & guided resources                                                                              | React, Tailwind CSS, PHP, MySQL                                                    | https://join.trueclosureapp.com/landing |
-| 15  | **Sysreforms International** software house corporate site                                                                     | React, Bootstrap, Redux                                                            | https://www.sysreforms.com/             |
-| 16  | **UNDP** UN home energy-efficiency programme (CMS, LMS, Energy modules)                                                        | React, Bootstrap, Redux                                                            | https://www.undp.org/                   |
-| 17  | **Immigra Consultants** study-abroad student advisory                                                                          | React, Redux, Bootstrap                                                            | https://www.immigraconsultants.com/     |
+| 2   | **Psychic Txt** live psychic chat & text-reading platform                                                                      | Next.js, Bootstrap, Node, MUI, MSSQL                                               | https://www.psychictxt.com/             |
+| 3   | **MDMC (DRAP)** medical drug management for Pakistan's DRAP                                                                    | React, Bootstrap, Node, MUI, MSSQL                                                 | https://e.dra.gov.pk/login              |
+| 4   | **Marketing Drift** strategic digital-marketing agency site: services, work, insights, contact                                 | Next.js, Tailwind (pre-rendered on Vercel)                                         | https://www.marketingdriift.com/        |
+| 5   | **Fieldtek Services** UK IT field-engineering company site: six services, process, contact                                     | Next.js, Tailwind (pre-rendered on Vercel)                                         | https://www.fieldtekservices.co.uk/     |
+| 6   | **Reset Hypnosis Blog CMS** custom blog CMS: drafts → scheduled → published → archived, categories, tags, media library, users | React, Vite, TypeScript, Node/Express, MySQL (API on AWS EC2, front end on Vercel) | https://blog.seekingreset.com/          |
+| 7   | **Psychic Txt Advisor Match Funnel** guided advisor-matching intake                                                            | Next.js, Tailwind, Node, MSSQL                                                     | https://try.psychictxt.com/             |
+| 8   | **Psychic Vision** live psychic reading app marketing + credit checkout                                                        | Next.js, Tailwind, Node, Stripe, MSSQL                                             | https://www.psychicvisionapp.com/       |
+| 9   | **Mi Vidente** Spanish-language tarot / psychic app platform                                                                   | Next.js, Bootstrap, Node, Stripe, MSSQL                                            | https://mividenteapp.com/               |
+| 10  | **Reset Hypnosis** quit-vaping quiz funnel for a guided hypnosis programme                                                     | React, Tailwind, Node, MySQL                                                       | https://quiz.resethypnosis.com/welcome  |
+| 11  | **Wello Move** wellness platform, plans + expert consults                                                                      | React, Node, Tailwind, MySQL                                                       | https://quiz.joinwello.com/landing      |
+| 12  | **Sont (WOAH)** animal-disease tracking for the World Organisation for Animal Health                                           | React, Bootstrap, Node, MUI, MSSQL                                                 | https://sont-uat.woah.org/              |
+| 13  | **Techypedia** UK digital-solutions company site                                                                               | React/Next.js, Bootstrap, Node, MUI, MSSQL                                         | https://techypedia.co.uk/               |
+| 14  | **PVSIS** WHO/WOAH veterinary & aquatic animal health services                                                                 | React, Node, MUI, MSSQL                                                            | https://pvs-preprod.woah.org/           |
+| 15  | **True Closure** grief support & guided resources                                                                              | React, Tailwind CSS, PHP, MySQL                                                    | https://join.trueclosureapp.com/landing |
+| 16  | **Sysreforms International** software house corporate site                                                                     | React, Bootstrap, Redux                                                            | https://www.sysreforms.com/             |
+| 17  | **UNDP** UN home energy-efficiency programme (CMS, LMS, Energy modules)                                                        | React, Bootstrap, Redux                                                            | https://www.undp.org/                   |
+| 18  | **Immigra Consultants** study-abroad student advisory                                                                          | React, Redux, Bootstrap                                                            | https://www.immigraconsultants.com/     |
 
-Screenshots live in `src/assets/` as **WebP** (`mukafi`, `marketingDrift`, `resetHypnosisBlog`, `psychicVision`, `miVidente`,
+Screenshots live in `src/assets/` as **WebP** (`mukafi`, `marketingDrift`, `fieldtek`, `resetHypnosisBlog`, `psychicVision`, `miVidente`,
 `psyTry`, `resetHypnosis`, `psy`, `wello`, `sont`, `tech_pedia`, `drap`, `pvs`,
 `trueClosure`, `immi`, `sys1`, `undp`) and are exported through
 `src/assets/index.js`. Every project screenshot is WebP, capped at 1200 px wide,
-quality 80 the whole set is ~590 kB. `Works.jsx` shows 4 cards, and each
+quality 80 the whole set is ~620 kB. `Works.jsx` shows 4 cards, and each
 "Load more projects" press adds 4 more, so the order of the array is what
 decides which four a visitor sees first.
 
