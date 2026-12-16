@@ -10,6 +10,19 @@ fix · **P3** polish.
 
 ## Done 2026-12-16
 
+### [x] New project: Marketing Drift
+
+Second in the grid, after Mukafi
+([marketingdriift.com](https://www.marketingdriift.com/), with the double "i"
+in the domain; the brand itself is "Marketing Drift"). This is a strategic
+digital-marketing agency site built with Next.js and Tailwind, pre-rendered on
+Vercel. The tags are `next`, `tailwind` and `vercel`. No backend is claimed,
+because the live site shows none. The screenshot is the hero, saved as
+`marketing-drift.webp` (1200×644, q80, 49 kB). `Projects shipped` is now 17.
+The four cards a visitor sees first are now Mukafi, Marketing Drift, Reset
+Hypnosis Blog CMS and Psychic Txt. MDMC (DRAP) moved to fifth, behind "Load
+more".
+
 ### [x] "Let's talk" contact card in About (P2)
 
 From 1280px the left column of About ran ~200px shorter than the right one,

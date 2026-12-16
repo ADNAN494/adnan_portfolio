@@ -17,6 +17,7 @@ import {
   resetHypnosisBlog,
   miVidente,
   mukafi,
+  marketingDrift,
   opy,
 } from "../assets";
 
@@ -85,7 +86,7 @@ const stats = [
     label: "Years experience",
   },
   {
-    value: "16",
+    value: "17",
     label: "Projects shipped",
   },
   {
@@ -448,6 +449,28 @@ const projects = [
     ],
     image: mukafi,
     source_code_link: "https://mukafi.com/en",
+  },
+  {
+    name: "Marketing Drift",
+    description:
+      "The website of Marketing Drift, a strategic digital marketing agency. It presents the agency's services (SEO, social media, content and performance marketing, digital strategy and brand visibility) across home, services, work, about, insights and contact pages, in an editorial design built to turn visitors into enquiries. Built with Next.js and Tailwind CSS, with pages pre-rendered and served from Vercel.",
+
+    tags: [
+      {
+        name: "next",
+        color: "blue-text-gradient",
+      },
+      {
+        name: "tailwind",
+        color: "pink-text-gradient",
+      },
+      {
+        name: "vercel",
+        color: "green-text-gradient",
+      },
+    ],
+    image: marketingDrift,
+    source_code_link: "https://www.marketingdriift.com/",
   },
   {
     name: "Reset Hypnosis Blog CMS",

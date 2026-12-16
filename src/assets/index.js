@@ -20,6 +20,7 @@ import resetHypnosis from "./reset-hypnosis.webp";
 import resetHypnosisBlog from "./reset-hypnosis-blog-cms.webp";
 import miVidente from "./mi-vidente.webp";
 import mukafi from "./mukafi.webp";
+import marketingDrift from "./marketing-drift.webp";
 import opy from "./ot-logo.png";
 
 export {
@@ -43,5 +44,6 @@ export {
   resetHypnosisBlog,
   miVidente,
   mukafi,
+  marketingDrift,
   opy
 };
