@@ -8,6 +8,78 @@ fix · **P3** polish.
 
 ---
 
+## Done 2026-12-18
+
+### [x] Hero code window scrolled sideways on phones (P3)
+
+At 12px mono the `stack` line needs 385px, and the window is only 270–380px
+wide between 320 and 430px, so the text scrolled inside its box. The page
+itself never overflowed. The 2026-09-09 note that the window "no longer
+scrolls sideways at 320px" had stopped being true.
+
+- **Below 640px the `stack` array wraps onto two lines**
+  (`"Mongo", "Express",` / `"React", "Node"`). The line breaks are
+  `sm:hidden` spans, so from 640px it's the single line it was before.
+- **Below 360px the side padding is 12px instead of 16px.** Once `stack`
+  wraps, the longest phone line is `"role": "Full Stack Developer",` (33
+  characters, 238px), which left only 0.4px spare at 320px.
+- **Desktop is unchanged.** At 1024–1279px the text fits with 0px to spare,
+  but that is by design: the window is sized to its longest line in the
+  two-column hero. Tested by widening the text, which made the window grow
+  (489 → 518px) rather than scroll.
+- **Shell kept in sync by a test.** `App.test.jsx` now renders the app and
+  compares its code window with the `index.html` shell, markup and all. It was
+  checked by changing one character in the shell, which made it fail.
+- **Verified** on the built site at 19 widths from 320 to 1440px: nothing
+  scrolls. Spare room is 8.4px at 320px and 40px or more from 360px. Tests:
+  36 pass; the only failures are the 6 known Node 26 ones.
+
+### [x] PHP and Laravel in the stack, made prominent
+
+- **Skills:** a new **Backend toolkit** row of two full-size cards, PHP and
+  Laravel (`phpSkills`). It sits second in the section, directly under MERN and
+  ahead of the frontend row. Both cards are highlighted ember, the way React is
+  in the MERN row. The cards are twice a MERN card's width, so `SkillCard`
+  gained a `wide` option that splits the bullets into two columns from 1024px.
+- **Hero:** the code window has a new line, `"also": ["PHP", "Laravel"]`, in
+  `Hero.jsx` and in the `index.html` shell. It is a separate line because the
+  `stack` line is already the longest in the window.
+- **Search and share text:** `description` names PHP/Laravel, and
+  `og:description` / `twitter:description` name Laravel. `og:image:alt` is
+  unchanged, because it describes what `og.png` actually shows.
+- **Tests:** `constants.test.js` now checks that the MERN row still spells MERN,
+  that no skill is both a card and a chip, and that PHP and Laravel have
+  complete cards.
+- **Bullets to check:** the card bullets (PHP 8, Composer, PDO, Eloquent,
+  Sanctum, queues, Blade) are standard Laravel/PHP work, not taken from a
+  project here. Adnan to confirm they match real, shipped work.
+
+### [x] Skills section invisible on small phones (P1)
+
+Found while checking the change above. On 320×568, 320×640 and 360×640 every
+skill card stayed at opacity 0, so the section was an empty dark band.
+
+**Cause:** `SectionWrapper` played its entrance at `amount: 0.1`, meaning 10% of
+the section had to be on screen at once. On a phone, Skills is one long column
+of cards. It is ~6,850px tall at 320px, so 10% is ~685px, which is more than the
+whole screen. The trigger could never fire. 320×568 was already broken; adding
+the two PHP/Laravel cards pushed 320×640 and 360×640 over the limit too.
+
+**Fix:** `viewport={{ once: true, amount: 'some', margin: '0px 0px -10% 0px' }}`.
+A section now plays once its top edge is a tenth of the screen in, whatever its
+height. The rule is in ARCHITECTURE §6, and a test in `App.test.jsx` fails if
+the old setting comes back (checked by reverting it).
+
+**Verified** on the built site in headless Chrome:
+
+- Skill cards show at 320×568, 320×640, 360×640, 390×844, 1024×800 and
+  1440×900 (both themes at 1440).
+- Every section is fully visible after a full scroll at 360×640 and 1440×900.
+- `scrollWidth` never exceeds the viewport.
+- Tests: 35 pass. The only failures are the 6 known Node 26 ones (Open P2).
+
+---
+
 ## Done 2026-12-16
 
 ### [x] New projects: Marketing Drift and Fieldtek Services; grid reordered
@@ -580,6 +652,12 @@ for tests, or stub `localStorage` in `src/test/setup.js`.
 
 ## Open P3
 
+- [ ] The code window's three title-bar dots look squashed into narrow pills at
+      320px (seen in a screenshot, not yet measured). The likely cause is that
+      the title bar (three 12px dots, the gaps, and `db.developers.findOne()` at
+      13px) is wider than the window there, so flexbox shrinks the dots. A
+      likely fix is `shrink-0` on the dots plus a slightly smaller title or
+      padding below 360px. Check that it fits with room to spare at 320px.
 - [ ] Re-render `public/og.png` in the current type. Its palette is fine: it's
       the dark design, and dark is the default theme. But it is still set in the
       pre-2026-09-25 faces (a wide display headline and Inter), not Plus Jakarta

@@ -209,6 +209,34 @@ const frontendSkills = [
   },
 ];
 
+// The PHP side of the stack, shown as the second row of full-size cards,
+// directly under MERN (see Tech.jsx). Kept out of mernSkills, which must stay
+// exactly four letters. Same rule as frontendSkills: nothing here may also be a
+// chip in extraTech.
+const phpSkills = [
+  {
+    letter: "PHP",
+    name: "PHP",
+    highlight: true,
+    description:
+      "A huge share of the web runs on it. I write clean, modern PHP for new back ends, and can extend the one your site already runs on without starting over.",
+    bullets: ["Modern PHP 8", "OOP & Composer", "MySQL & PDO", "REST APIs"],
+  },
+  {
+    letter: "L",
+    name: "Laravel",
+    highlight: true,
+    description:
+      "Secure back ends built fast: logins, admin panels, APIs and the jobs that run quietly behind your site, on a framework that's easy for the next developer to pick up.",
+    bullets: [
+      "Eloquent & migrations",
+      "REST APIs & Sanctum",
+      "Queues & scheduling",
+      "Blade templates",
+    ],
+  },
+];
+
 const aiSkill = {
   letter: "AI",
   name: "AI Integration & Chatbots",
@@ -908,6 +936,7 @@ export {
   stats,
   services,
   mernSkills,
+  phpSkills,
   frontendSkills,
   aiSkill,
   paymentsSkill,

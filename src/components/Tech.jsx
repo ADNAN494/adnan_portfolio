@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { styles } from "../styles";
 import {
   mernSkills,
+  phpSkills,
   frontendSkills,
   aiSkill,
   paymentsSkill,
@@ -14,6 +15,9 @@ import { fadeIn, textVariant } from "../utils/motion";
 
 // None of these cards link anywhere, so none of them take a pointer cursor
 // the hover lift is a response, not an invitation to click.
+// `wide` is for a two-across row (PHP / Laravel): from lg each card is twice a
+// MERN card's width, so the bullets split into two columns instead of leaving
+// the right half of the card empty.
 const SkillCard = ({
   letter,
   name,
@@ -21,6 +25,7 @@ const SkillCard = ({
   bullets,
   highlight,
   index,
+  wide = false,
 }) => (
   <motion.div
     variants={fadeIn("up", "spring", index * 0.2, 0.6)}
@@ -44,7 +49,11 @@ const SkillCard = ({
     <p className="mt-2.5 text-ink-body text-[15px] leading-[1.65]">
       {description}
     </p>
-    <ul className="mt-5 space-y-2">
+    <ul
+      className={
+        wide ? "mt-5 grid lg:grid-cols-2 gap-x-6 gap-y-2" : "mt-5 space-y-2"
+      }
+    >
       {bullets.map((bullet) => (
         <li
           key={bullet}
@@ -175,6 +184,17 @@ const Tech = () => {
         <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {mernSkills.map((skill, index) => (
             <SkillCard key={skill.name} index={index} {...skill} />
+          ))}
+        </div>
+      </div>
+
+      {/* Second row on purpose: PHP / Laravel get the same full-size card as
+          MERN, two across, ahead of the compact frontend row. */}
+      <div className="mt-10">
+        <RowLabel>Backend toolkit</RowLabel>
+        <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-6">
+          {phpSkills.map((skill, index) => (
+            <SkillCard key={skill.name} index={index} wide {...skill} />
           ))}
         </div>
       </div>

@@ -66,6 +66,13 @@ const TypedRole = () => {
 // editor window, and it gives the light hero a single strong focal point. It
 // keeps the old dark palette (`code.*` in tailwind.config.cjs), where the peach
 // and mint that were too pale for text on the light ground still read clearly.
+//
+// No line may be wider than the window, or the text scrolls sideways inside it.
+// Below `sm` the `stack` array wraps onto two lines (the `sm:hidden` breaks), so
+// the longest phone line is `"role"` at 33 characters: 238px at 12px mono. That
+// leaves 0.4px at 320px with p-4, hence px-3 below 360px. From `sm` it's one
+// line again; in the lg two-column hero the window grows to fit it.
+// The index.html shell mirrors this markup exactly. Change both.
 const CodeWindow = () => (
   <div className="rounded-2xl border border-ink/10 bg-code-bg shadow-float overflow-hidden w-full">
     <div className="flex items-center gap-2 px-5 py-3.5 border-b border-white/10 bg-code-bar">
@@ -76,7 +83,7 @@ const CodeWindow = () => (
         db.developers.findOne()
       </span>
     </div>
-    <pre className="sm:p-6 p-4 font-mono sm:text-[15px] text-[12px] leading-7 overflow-x-auto text-code-text">
+    <pre className="sm:p-6 p-4 max-[359px]:px-3 font-mono sm:text-[15px] text-[12px] leading-7 overflow-x-auto text-code-text">
       <code>
         {`{\n`}
         {`  `}
@@ -97,13 +104,23 @@ const CodeWindow = () => (
         {`  `}
         <span className="text-code-key">"stack"</span>
         {`: [`}
+        <span className="sm:hidden">{`\n    `}</span>
         <span className="text-code-string">"Mongo"</span>
         {`, `}
         <span className="text-code-string">"Express"</span>
-        {`, `}
+        <span className="sm:hidden">{`,\n    `}</span>
+        <span className="hidden sm:inline">{`, `}</span>
         <span className="text-code-string">"React"</span>
         {`, `}
         <span className="text-code-string">"Node"</span>
+        <span className="sm:hidden">{`\n  `}</span>
+        {`],\n`}
+        {`  `}
+        <span className="text-code-key">"also"</span>
+        {`: [`}
+        <span className="text-code-string">"PHP"</span>
+        {`, `}
+        <span className="text-code-string">"Laravel"</span>
         {`],\n`}
         {`  `}
         <span className="text-code-key">"ai_chatbots"</span>

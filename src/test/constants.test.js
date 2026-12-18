@@ -1,6 +1,15 @@
 import { describe, expect, it } from "vitest";
 
-import { clients, experiences, projects, stats } from "../constants";
+import {
+  clients,
+  experiences,
+  extraTech,
+  frontendSkills,
+  mernSkills,
+  phpSkills,
+  projects,
+  stats,
+} from "../constants";
 
 // ARCHITECTURE.md §6: "Every number on the page must be checkable." The stats
 // row sits directly above a project grid a visitor can count, so a mismatch is
@@ -45,6 +54,31 @@ describe("content invariants", () => {
 
     expect(tags).not.toContain("boostrap");
     expect(tags).toContain("bootstrap");
+  });
+
+  it("keeps the MERN row at exactly four letters", () => {
+    expect(mernSkills.map((skill) => skill.letter).join("")).toBe("MERN");
+  });
+
+  it("never shows a skill as both a card and a chip", () => {
+    // ARCHITECTURE.md §5.4: a skill promoted to a card must leave extraTech,
+    // or the Skills section renders it twice.
+    const cards = [...mernSkills, ...phpSkills, ...frontendSkills].map(
+      (skill) => skill.name.toLowerCase(),
+    );
+    const chips = extraTech.flatMap((group) =>
+      group.items.map((item) => item.name.toLowerCase()),
+    );
+
+    expect(chips.filter((chip) => cards.includes(chip))).toEqual([]);
+  });
+
+  it("gives PHP and Laravel full skill cards", () => {
+    expect(phpSkills.map((skill) => skill.name)).toEqual(["PHP", "Laravel"]);
+    for (const skill of phpSkills) {
+      expect(skill.description.length, skill.name).toBeGreaterThan(40);
+      expect(skill.bullets.length, skill.name).toBe(4);
+    }
   });
 
   it("keeps experience entries complete", () => {

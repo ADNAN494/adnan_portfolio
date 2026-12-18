@@ -81,8 +81,10 @@ fields opt out of it and draw their own ring.
 
 ```
 index.html  ── static hero shell, inlined CSS (prod only)
-               ⚠ the hero intro paragraph is duplicated verbatim in Hero.jsx.
+               ⚠ the hero intro paragraph and the code window are duplicated
+                 verbatim in Hero.jsx.
                  Change one, change both, or the copy visibly swaps on mount.
+                 App.test.jsx compares the code window copies.
     │
     ├─ vite.config.js › inlineCss()        build: folds the CSS bundle into <style> so
     │                                      first paint needs no blocking stylesheet
@@ -125,7 +127,8 @@ App.jsx ── <MotionConfig reducedMotion="user">   (see §6, reduced motion)
 - The hero starfield waits for `requestIdleCallback` (600 ms timeout) so it
   never competes with LCP.
 - `SectionWrapper` HOC gives every section its scroll anchor (`.hash-span`) and
-  a `whileInView` stagger with `once: true`.
+  a `whileInView` stagger with `once: true`, triggered by the section's top
+  edge, not a share of its height (see §6).
 
 ---
 
@@ -309,8 +312,9 @@ src/
 ├── index.css                base colours, focus ring, .dot-grid hero ground, scrollbar,
 │                            glow utilities, .canvas-loader
 ├── styles.js                shared type scale (hero, section heads, eyebrow, bodyText)
-├── constants/index.js       ALL content: navLinks, contact, socials, stats, mernSkills,
-│                            aiSkill, paymentsSkill, extraTech, experiences, clients, projects
+├── constants/index.js       ALL content: navLinks, contact, socials, stats, services,
+│                            mernSkills, phpSkills, frontendSkills, aiSkill, paymentsSkill,
+│                            extraTech, experiences, clients, projects
 ├── assets/index.js          image barrel (screenshots + company logos)
 ├── hoc/SectionWrapper.jsx   section shell: anchor + stagger + padding (exported via hoc/index.js)
 ├── utils/motion.js          fadeIn / slideIn / textVariant / staggerContainer
@@ -329,7 +333,7 @@ src/
     ├── About.jsx            intro + stat cards + ContactCard (grid placement: see the comment there)
     ├── ContactCard.jsx      "Let's talk" card: email (with copy), WhatsApp, LinkedIn
     ├── Experience.jsx       role switcher (tabs + one panel) from `experiences`
-    ├── Tech.jsx             MERN cards + frontend cards + AI/payments + grouped extraTech chip rows
+    ├── Tech.jsx             MERN cards + PHP/Laravel cards + frontend cards + AI/payments + extraTech chips
     ├── Works.jsx            project cards from `projects`
     ├── Clients.jsx          organisation cards from `clients` (replaced the fake testimonials)
     ├── Contact.jsx          EmailJS form + EarthCanvas
@@ -351,7 +355,7 @@ src/
 |            | Hero                 | inline                                                |
 | `#about`   | About + stats        | `stats`, `services`, `contact`                        |
 | `#work`    | Experience switcher  | `experiences`                                         |
-| `#skills`  | Skills / tech        | `mernSkills`, `frontendSkills`, `aiSkill`, `paymentsSkill`, `extraTech` |
+| `#skills`  | Skills / tech        | `mernSkills`, `phpSkills`, `frontendSkills`, `aiSkill`, `paymentsSkill`, `extraTech` |
 | `#project` | Projects             | `projects`                                            |
 |            | Clients              | `clients` (WOAH, WHO, UNDP, DRAP, Psychic Txt, Techypedia) |
 | `#contact` | Contact form + Earth | inline / EmailJS                                      |
@@ -421,11 +425,12 @@ switch. The entrance reproduces the old timeline's CSS keyframes
 
 ### 5.4 Skills surfaced
 
-Three tiers of cards, then chips see `Tech.jsx`:
+Four tiers of cards, then chips see `Tech.jsx`:
 
 | Tier                 | Source                     | Renders as                                                                                                                                          |
 | -------------------- | -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `the core stack:`    | `mernSkills`               | 4 `SkillCard`s, `lg:grid-cols-4`. The letters spell **MERN** this row is an acronym, so it takes exactly four entries.                              |
+| `backend toolkit:`   | `phpSkills`                | 2 `SkillCard`s with `wide`, `sm:grid-cols-2`, both highlighted. PHP, Laravel: full size, second row, on purpose. Bullets 2-up from `lg`.            |
 | `frontend toolkit:`  | `frontendSkills`           | 5 `StackCard`s, `lg:grid-cols-5`. Next.js, JavaScript, TypeScript, Tailwind CSS, Material UI. Compact variant: 40 px letter mark, `p-6`, 3 bullets. |
 | featured             | `aiSkill`, `paymentsSkill` | 2 `FeatureCard`s, `lg:grid-cols-2`, mint / peach.                                                                                                   |
 | chip rows            | `extraTech`                | one row of chips per group, caption in a fixed `sm:w-44` column so every row's chips line up                                                      |
@@ -521,6 +526,18 @@ Three tiers of cards, then chips see `Tech.jsx`:
   1024px left the Experience panel stuck at `translateX(100px)`, cut off. Pick
   the direction once at mount (`useState(isDesktop)`, as `Experience.jsx`
   does), and keep both axes in every variant, as `bounceIn` does.
+- **No line in the hero code window may be wider than the window.** Below
+  `sm` the `stack` array wraps onto two lines (`sm:hidden` line breaks), which
+  makes `"role"` the longest phone line at 238px, and the padding drops to
+  12px below 360px. Anything added there must fit in 246px at 320px, and goes
+  into `Hero.jsx` and the `index.html` shell alike. From `lg` the window is
+  sized to its longest line, so it grows rather than scrolls.
+- **Reveal sections by their top edge, never by a share of their height.**
+  `SectionWrapper` uses `amount: 'some'` with a `-10%` bottom margin, so a
+  section plays once its top is a tenth of the screen in. A fractional
+  `amount` (it was `0.1`) can't be met once a section is more than ten
+  screens tall, which Skills is on a phone (~6,850px at 320px), and the
+  section then stays at opacity 0 for good. `App.test.jsx` checks the setting.
 
 ## 7. Commands
 
